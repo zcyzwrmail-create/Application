@@ -1,0 +1,19 @@
+# 依赖与缓存
+node_modules/
+.gradle/
+android/.gradle/
+android/build/
+android/app/build/
+android/app/release/
+*.log
+
+# 正式签名密钥与密码：绝不提交到版本库，请另行离线备份
+release-signing/
+
+# 已废弃的离线翻译模型（v3.0 起翻译功能已移除）
+offline-model/
+
+# 安装包：只保留最新版 v3.1，其余旧版一律排除
+*.apk
+!EnglishDaily-v3.1-release.apk
+!release/EnglishDaily-v3.1-release.apk

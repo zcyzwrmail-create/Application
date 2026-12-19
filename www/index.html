@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#F7F8FC">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+<title>每日英语对话</title>
+</head>
+<body>
+
+<header class="app-bar">
+  <div class="app-bar-text">
+    <h1 id="barTitle">每日英语对话</h1>
+    <p id="barDate">今天</p>
+  </div>
+  <div class="app-bar-actions">
+    <button class="icon-btn" id="btnSettings" aria-label="设置">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ 今日对话 ============ -->
+  <section class="view active" id="view-today">
+    <div class="day-card">
+      <div class="day-card-top">
+        <span class="chip" id="sceneChip">日常</span>
+        <span class="day-count" id="dayCount">第 1 / 5 句</span>
+      </div>
+      <h2 id="topicTitle">打招呼 &amp; 聊吃饭</h2>
+      <p class="hint" id="todayHint">每天 0 点自动换一组新对话，点句子可单独朗读。</p>
+      <div class="day-actions">
+        <button class="text-btn" id="btnShuffle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg>
+          换一组新内容
+        </button>
+        <div class="quick-right">
+          <div class="font-quick">
+            <button class="icon-btn small" id="btnFontMinus" aria-label="缩小字体">A-</button>
+            <button class="icon-btn small" id="btnFontPlus" aria-label="放大字体">A+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="category-bar" id="categoryBar"></div>
+
+    <div class="order-bar">
+      <span class="order-label">朗读顺序</span>
+      <div class="segmented" id="orderSeg">
+        <button data-order="en-zh" class="on">英→中</button>
+        <button data-order="zh-en">中→英</button>
+        <button data-order="en">仅英</button>
+        <button data-order="zh">仅中</button>
+      </div>
+    </div>
+
+    <div class="dialogue" id="dialogueList"></div>
+
+    <div class="player">
+      <button class="fab" id="btnPlayAll" aria-label="播放全部">
+        <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+      <div class="player-info">
+        <strong id="playerTitle">播放整段对话</strong>
+        <span id="playerStatus">按当前顺序逐句朗读</span>
+      </div>
+      <button class="icon-btn" id="btnStop" aria-label="停止">
+        <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ 跟读练习 ============ -->
+  <section class="view" id="view-practice">
+    <div class="card practice-card">
+      <div class="practice-head">
+        <span class="chip" id="practiceProgress">第 1 / 5 句</span>
+        <button class="text-btn" id="btnToggleZh">隐藏中文</button>
+      </div>
+      <p class="practice-en" id="practiceEn">Hello.</p>
+      <p class="practice-zh" id="practiceZh">你好。</p>
+      <div class="practice-controls">
+        <button class="round-btn" id="btnPrev" aria-label="上一句">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+        </button>
+        <button class="mic-btn" id="btnMic" aria-label="开始跟读">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V22h2v-3.1A7 7 0 0 0 19 12z"/></svg>
+        </button>
+        <button class="round-btn" id="btnNext" aria-label="下一句">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zM6 6l8.5 6L6 18z"/></svg>
+        </button>
+      </div>
+      <button class="outlined-btn" id="btnListenPractice">听这句</button>
+      <div class="result" id="practiceResult" hidden>
+        <p class="result-title" id="resultTitle">识别结果</p>
+        <p class="result-text" id="resultText"></p>
+        <p class="result-score" id="resultScore"></p>
+      </div>
+      <p class="hint" id="practiceHint">点麦克风跟读，会自动比对；不支持识别的环境可自评。</p>
+    </div>
+    <div class="card">
+      <h3 class="card-title">本组句子</h3>
+      <div class="mini-list" id="practiceMiniList"></div>
+    </div>
+  </section>
+
+  <!-- ============ 历史 ============ -->
+  <section class="view" id="view-history">
+    <div class="card">
+      <div class="tr-head">
+        <h3 class="card-title">每日对话历史</h3>
+        <button class="text-btn" id="btnClearDialogueHistory">清空</button>
+      </div>
+      <p class="hint">每天看过的对话自动存进手机，最多保留 30 天，点开可回看并朗读。</p>
+      <div class="mini-list" id="dialogueHistory"></div>
+    </div>
+    <div class="card" id="historyDetailCard" hidden>
+      <div class="tr-head">
+        <h3 class="card-title" id="historyDetailTitle">对话详情</h3>
+        <button class="text-btn" id="btnPlayHistory">朗读这组</button>
+      </div>
+      <p class="hint" id="historyDetailMeta"></p>
+      <div class="hist-lines" id="historyDetailLines"></div>
+    </div>
+  </section>
+
+</main>
+
+<nav class="bottom-nav" id="bottomNav">
+  <button class="nav-item active" data-view="today">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span>今日对话</span>
+  </button>
+  <button class="nav-item" data-view="practice">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3z"/><path d="M19 12a7 7 0 0 1-14 0"/><path d="M12 19v3"/></svg>
+    <span>跟读练习</span>
+  </button>
+  <button class="nav-item" data-view="history">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+    <span>历史</span>
+  </button>
+</nav>
+
+<!-- ============ 设置 ============ -->
+<div class="sheet-wrap" id="settingsWrap" hidden>
+  <div class="sheet-mask" id="sheetMask"></div>
+  <div class="sheet" role="dialog" aria-label="设置">
+    <div class="sheet-handle"></div>
+    <h2 class="sheet-title">显示与朗读设置</h2>
+
+    <div class="setting-row">
+      <div class="setting-label"><strong>字体大小</strong><span id="fontValue">18 px</span></div>
+      <input type="range" id="fontRange" min="13" max="30" step="1" value="18">
+      <div class="range-ends"><span>小</span><span>大</span></div>
+    </div>
+
+    <div class="setting-row">
+      <div class="setting-label"><strong>英语语速</strong><span id="rateEnValue">0.9 x</span></div>
+      <input type="range" id="rateEnRange" min="0.5" max="1.4" step="0.1" value="0.9">
+      <div class="range-ends"><span>慢</span><span>快</span></div>
+    </div>
+
+    <div class="setting-row">
+      <div class="setting-label"><strong>汉语语速</strong><span id="rateZhValue">1.1 x</span></div>
+      <input type="range" id="rateZhRange" min="0.5" max="1.4" step="0.1" value="1.1">
+      <div class="range-ends"><span>慢</span><span>快</span></div>
+    </div>
+
+    <div class="setting-row">
+      <div class="setting-label"><strong>朗读顺序</strong></div>
+      <div class="segmented full" id="settingsOrder">
+        <button data-order="en-zh" class="on">英→中</button>
+        <button data-order="zh-en">中→英</button>
+        <button data-order="en">仅英</button>
+        <button data-order="zh">仅中</button>
+      </div>
+    </div>
+
+    <div class="setting-row">
+      <div class="setting-label"><strong>每组句数</strong><span id="countValue">5 句</span></div>
+      <div class="segmented full" id="countSeg">
+        <button data-count="5" class="on">5 句</button>
+        <button data-count="7">7 句</button>
+        <button data-count="10">10 句</button>
+        <button data-count="15">15 句</button>
+      </div>
+      <p class="hint">句数越多，会自动拼接相邻场景的对话；过长时允许上下滚动。</p>
+    </div>
+
+    <div class="setting-row switch-row">
+      <div><strong>自动连读</strong><p class="hint">播完一组自动进入下一组并继续朗读；跟读切句自动听一遍</p></div>
+      <label class="switch"><input type="checkbox" id="autoChain"><span></span></label>
+    </div>
+
+    <div class="setting-row switch-row">
+      <div><strong>自动换组（自动刷新）</strong><p class="hint">开启后自动进入下一段对话</p></div>
+      <label class="switch"><input type="checkbox" id="autoNext"><span></span></label>
+    </div>
+
+    <div class="setting-row" id="autoNextModeRow">
+      <div class="setting-label"><strong>自动换组时机</strong></div>
+      <div class="segmented full" id="autoNextModeSeg">
+        <button data-mode="afterPlay" class="on">播完自动换</button>
+        <button data-mode="30">每 30 秒</button>
+        <button data-mode="60">每 60 秒</button>
+      </div>
+    </div>
+
+    <div class="setting-row switch-row">
+      <div><strong>显示中文</strong><p class="hint">关掉后可做"只看英文"练习</p></div>
+      <label class="switch"><input type="checkbox" id="showZh" checked><span></span></label>
+    </div>
+
+    <div class="setting-row switch-row">
+      <div><strong>打开时自动朗读</strong><p class="hint">进入今日对话即播放整段</p></div>
+      <label class="switch"><input type="checkbox" id="autoPlay"><span></span></label>
+    </div>
+
+    <button class="outlined-btn wide" id="btnReset">恢复默认设置</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

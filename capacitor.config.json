@@ -1,0 +1,15 @@
+{
+  "appId": "com.workbuddy.englishdaily",
+  "appName": "每日英语对话",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": true,
+    "backgroundColor": "#F5F6FB"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "backgroundColor": "#F5F6FB",
+      "showSpinner": false
+    }
+  }
+}
